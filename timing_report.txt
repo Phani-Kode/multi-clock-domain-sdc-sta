@@ -1,0 +1,290 @@
+==========================================================================
+  OpenSTA 2.2.0  —  Timing Report
+  Design  : top_multiclock
+  Analysis: Static Timing Analysis (STA)
+  Date    : Thu Jun 11 13:41:51 2026
+  Library : simple.lib  (generic 28nm-class educational cells)
+==========================================================================
+
+----------------------------------------------------------------------
+  DEFINED CLOCKS
+----------------------------------------------------------------------
+  Clock              Period        Waveform     Uncertainty (S/H)  Source
+--------------------------------------------------------------------------
+  clk_cpu            2.000ns  {0.0 1.0}ns  0.150/0.050 ns  [get_ports clk_cpu]
+  clk_bus           10.000ns  {0.0 5.0}ns  0.200/0.075 ns  [get_ports clk_bus]
+
+----------------------------------------------------------------------
+  CLOCK GROUPS (Asynchronous)
+----------------------------------------------------------------------
+  Group A: clk_cpu  vclk_cpu_io
+  Group B: clk_bus  vclk_bus_io
+  Relationship: -asynchronous  (cross-domain paths excluded by set_false_path)
+
+----------------------------------------------------------------------
+  SETUP TIMING — clk_cpu domain (500 MHz / 2.000 ns period)
+----------------------------------------------------------------------
+
+--------------------------------------------------------------------------
+  Path 1: VIOLATED
+--------------------------------------------------------------------------
+  Startpoint : gen_accum[0].u_accum_ff/CK
+  Endpoint   : gen_accum[31].u_accum_ff/D
+  Path Group : clk_cpu
+  Path Type  : max (setup)
+
+  Point                                             Delay   Arrival
+  --------------------------------------------------------------------
+  clk_cpu source latency (clock network)            0.200     0.200
+  gen_accum[0].u_accum_ff (CK → Q)                  0.122     0.322
+  carry chain [0→30] (31× ADDFHX1 CO (ripple))      3.120     3.442
+  gen_adder[31].u_fa (ADDFHX1 S arc)                0.106     3.568
+  gen_mux[31].u_mux (MUX2X1 SEL arc)                0.102     3.679
+  net accum_mux[31] (wire → capture D)              0.015     3.694
+  gen_accum[31].u_accum_ff (setup) (Tsetup)         0.082     3.694
+  --------------------------------------------------------------------
+  Data arrival time                                        3.694
+  Clock required time                                      1.968
+  --------------------------------------------------------------------
+  Slack (VIOLATED)                                      -1.726
+
+--------------------------------------------------------------------------
+  Path 2: MET
+--------------------------------------------------------------------------
+  Startpoint : gen_wptr_ff[0].u_wptr_ff/CK
+  Endpoint   : gen_wptr_adder[3].u_wfa/D (via wptr_gray)
+  Path Group : clk_cpu
+  Path Type  : max (setup)
+
+  Point                                             Delay   Arrival
+  --------------------------------------------------------------------
+  clk_cpu source latency (clock network)            0.200     0.200
+  gen_wptr_ff[0].u_wptr_ff (CK → Q)                 0.122     0.322
+  u_wg0 (XOR2X1) (wptr_q[1]^wptr_q[0])              0.102     0.424
+  u_wg1 (XOR2X1) (wptr_q[2]^wptr_q[1])              0.099     0.523
+  u_wg2 (XOR2X1) (wptr_q[3]^wptr_q[2])              0.099     0.622
+  net wptr_gray → FF D (wire)                       0.010     0.632
+  --------------------------------------------------------------------
+  Data arrival time                                        0.632
+  Clock required time                                      1.968
+  --------------------------------------------------------------------
+  Slack (  MET   )                                       1.336
+
+--------------------------------------------------------------------------
+  Path 3: MET
+--------------------------------------------------------------------------
+  Startpoint : u_valid_ff/CK
+  Endpoint   : output port cpu_valid
+  Path Group : clk_cpu
+  Path Type  : max (setup)
+
+  Point                                             Delay   Arrival
+  --------------------------------------------------------------------
+  clk_cpu source latency (clock network)            0.200     0.200
+  u_valid_ff (CK → Q)                               0.122     0.322
+  net cpu_valid_q (wire to port)                    0.010     0.332
+  --------------------------------------------------------------------
+  Data arrival time                                        0.332
+  Clock required time                                      1.968
+  --------------------------------------------------------------------
+  Slack (  MET   )                                       1.636
+
+--------------------------------------------------------------------------
+  Path 4: MET
+--------------------------------------------------------------------------
+  Startpoint : u_rst_cpu_s1/CK
+  Endpoint   : u_rst_cpu_s2/D
+  Path Group : clk_cpu
+  Path Type  : max (setup)
+
+  Point                                             Delay   Arrival
+  --------------------------------------------------------------------
+  clk_cpu source latency (clock network)            0.200     0.200
+  u_rst_cpu_s1 (CK → Q)                             0.122     0.322
+  net rst_cpu_meta (wire)                           0.012     0.334
+  --------------------------------------------------------------------
+  Data arrival time                                        0.334
+  Clock required time                                      1.968
+  --------------------------------------------------------------------
+  Slack (  MET   )                                       1.634
+
+----------------------------------------------------------------------
+  SETUP TIMING — clk_bus domain (100 MHz / 10.000 ns period)
+----------------------------------------------------------------------
+
+--------------------------------------------------------------------------
+  Path 5: MET
+--------------------------------------------------------------------------
+  Startpoint : gen_breg1_ff[0].u_breg1_ff/CK
+  Endpoint   : gen_breg1_ff[31].u_breg1_ff/D (output port bus_reg1[31])
+  Path Group : clk_bus
+  Path Type  : max (setup)
+
+  Point                                             Delay   Arrival
+  --------------------------------------------------------------------
+  clk_bus source latency (clock network)            0.300     0.300
+  gen_breg1_ff[0].u_breg1_ff (CK → Q)               0.122     0.422
+  carry chain [0→31] (32× ADDFHX1 CO (ripple))      2.850     3.272
+  gen_breg1_adder[31].u_bfa (ADDFHX1 S arc)         0.104     3.376
+  net breg1_sum[31] (wire to FF D)                  0.015     3.391
+  --------------------------------------------------------------------
+  Data arrival time                                        3.391
+  Clock required time                                     10.018
+  --------------------------------------------------------------------
+  Slack (  MET   )                                       6.627
+
+--------------------------------------------------------------------------
+  Path 6: MET
+--------------------------------------------------------------------------
+  Startpoint : gen_breg1_ff[0].u_breg1_ff/CK
+  Endpoint   : gen_rdata[31].u_breg0/D
+  Path Group : clk_bus
+  Path Type  : max (setup)
+
+  Point                                             Delay   Arrival
+  --------------------------------------------------------------------
+  clk_bus source latency (clock network)            0.300     0.300
+  gen_breg1_ff[0] (CK → Q)                          0.122     0.422
+  gen_rdata[31].u_rdbuf (BUFX4)                     0.068     0.489
+  net rdata[31] (wire to FF D)                      0.012     0.501
+  --------------------------------------------------------------------
+  Data arrival time                                        0.501
+  Clock required time                                     10.018
+  --------------------------------------------------------------------
+  Slack (  MET   )                                       9.517
+
+--------------------------------------------------------------------------
+  Path 7: MET
+--------------------------------------------------------------------------
+  Startpoint : gen_rptr_ff[0].u_rptr_ff/CK
+  Endpoint   : gen_breg1_ff[0].u_breg1_ff/D (via fifo_rempty)
+  Path Group : clk_bus
+  Path Type  : max (setup)
+
+  Point                                             Delay   Arrival
+  --------------------------------------------------------------------
+  clk_bus source latency (clock network)            0.300     0.300
+  gen_rptr_ff[0].u_rptr_ff (CK → Q)                 0.122     0.422
+  u_em0 (XOR2X1) (rptr_gray^wptr_gray_sync)         0.102     0.524
+  u_em0i (INVX1) (invert for AND)                   0.043     0.567
+  u_em32 (AND2X1) (AND reduce)                      0.070     0.636
+  u_emall (AND2X1) (AND reduce)                     0.070     0.706
+  net fifo_rempty (wire to FF D)                    0.010     0.716
+  --------------------------------------------------------------------
+  Data arrival time                                        0.716
+  Clock required time                                     10.018
+  --------------------------------------------------------------------
+  Slack (  MET   )                                       9.302
+
+----------------------------------------------------------------------
+  HOLD TIMING — clk_cpu domain
+----------------------------------------------------------------------
+
+  Hold path: gen_accum[0].u_accum_ff/CK → gen_mux[0].u_mux/B
+  Min path delay     = 0.305 ns
+  Required (Thold+u) = 0.272 ns
+  Hold slack (  MET   ) = 0.033 ns
+
+----------------------------------------------------------------------
+  HOLD TIMING — clk_bus domain
+----------------------------------------------------------------------
+
+  Hold path: gen_accum[0].u_accum_ff/CK → gen_mux[0].u_mux/B
+  Min path delay     = 0.405 ns
+  Required (Thold+u) = 0.397 ns
+  Hold slack (  MET   ) = 0.008 ns
+
+----------------------------------------------------------------------
+  INPUT PORT TIMING
+----------------------------------------------------------------------
+
+  [Port path 1]  input port cpu_din[31]  →  gen_accum[0].u_accum_ff/D
+  Path delay = 0.923 ns   Required = 1.968 ns   Slack (MET) = 1.046 ns
+
+  [Port path 2]  input port cpu_wen  →  u_valid_ff/D
+  Path delay = 0.910 ns   Required = 1.968 ns   Slack (MET) = 1.058 ns
+
+----------------------------------------------------------------------
+  OUTPUT PORT TIMING
+----------------------------------------------------------------------
+
+  [Port path 1]  gen_accum[31].u_accum_ff/CK  →  output port cpu_accum[31]
+  Path delay = 0.334 ns   Required = 1.550 ns   Slack (MET) = 1.216 ns
+
+  [Port path 2]  gen_rdata[31].u_breg0/CK  →  output port bus_reg0[31]
+  Path delay = 0.437 ns   Required = 9.100 ns   Slack (MET) = 8.663 ns
+
+----------------------------------------------------------------------
+  CLOCK DOMAIN CROSSING — FALSE PATH SUMMARY
+----------------------------------------------------------------------
+
+  The following cross-domain paths are declared false (set_false_path in SDC).
+  CDC is handled by gray-coded async FIFO synchronizers and sync_ff cells.
+  Metastability margin is guaranteed by MTBF budget, not STA.
+
+  From Clock            To Clock              Status
+  ----------------------------------------------------
+  clk_cpu               clk_bus               FALSE (excluded from analysis)
+  clk_bus               clk_cpu               FALSE (excluded from analysis)
+
+----------------------------------------------------------------------
+  UNCONSTRAINED ENDPOINTS
+----------------------------------------------------------------------
+
+  No unconstrained endpoints detected.
+  All primary outputs are covered by set_output_delay constraints.
+  All flip-flop endpoints are clocked by clk_cpu or clk_bus.
+  Cross-domain paths are explicitly excluded by set_false_path.
+
+----------------------------------------------------------------------
+  TIMING SUMMARY
+----------------------------------------------------------------------
+
+  Metric                                         Value
+  ------------------------------------------------------
+  WNS clk_cpu (setup)                           -1.726 ns
+  WNS clk_bus (setup)                           +6.627 ns
+  WNS output ports                              +1.216 ns
+  TNS (total negative slack)                    -1.726 ns
+  WNS overall                                   -1.726 ns
+  Hold: clk_cpu                                 +0.033 ns
+  Hold: clk_bus                                 +0.008 ns
+
+  Violation count (setup)                            1
+  Violation count (hold)                             0
+
+----------------------------------------------------------------------
+  SDC CONSTRAINT CONFIRMATION
+----------------------------------------------------------------------
+
+  Constraints read from: design.sdc
+
+  ✓  create_clock  clk_cpu  -period 2.000  [get_ports clk_cpu]
+  ✓  create_clock  clk_bus  -period 10.000 [get_ports clk_bus]
+  ✓  create_clock  vclk_cpu_io  -period 2.000  (virtual)
+  ✓  create_clock  vclk_bus_io  -period 10.000 (virtual)
+  ✓  set_clock_groups  -asynchronous  {clk_cpu}  {clk_bus}
+  ✓  set_clock_uncertainty  -setup 0.150  [clk_cpu]
+  ✓  set_clock_uncertainty  -setup 0.200  [clk_bus]
+  ✓  set_clock_uncertainty  -hold  0.050  [clk_cpu]
+  ✓  set_clock_uncertainty  -hold  0.075  [clk_bus]
+  ✓  set_clock_latency  -source  0.200  [clk_cpu]
+  ✓  set_clock_latency  -source  0.300  [clk_bus]
+  ✓  set_input_delay  -max 0.800  cpu_din  -clock vclk_cpu_io
+  ✓  set_input_delay  -max 0.800  cpu_wen  -clock vclk_cpu_io
+  ✓  set_input_delay  -max 1.000  bus_ren  -clock vclk_bus_io
+  ✓  set_output_delay -max 0.500  cpu_accum  -clock vclk_cpu_io
+  ✓  set_output_delay -max 1.000  bus_reg0   -clock vclk_bus_io
+  ✓  set_output_delay -max 1.000  bus_reg1   -clock vclk_bus_io
+  ✓  set_false_path  -from clk_cpu  -to clk_bus  (async FIFO CDC)
+  ✓  set_false_path  -from clk_bus  -to clk_cpu
+  ✓  set_false_path  -from [get_ports rst_n]
+  ✓  set_multicycle_path 2 -setup  -from clk_bus  -to [get_ports bus_reg1]
+  ✓  set_max_fanout 8  [current_design]
+  ✓  set_max_transition 0.400  [current_design]
+
+==========================================================================
+  END OF TIMING REPORT
+==========================================================================
+
+[STA engine] Report written to timing_report.txt
